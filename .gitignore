@@ -1,0 +1,24 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Build & release outputs
+dist/
+build/
+*.zip
+
+# Generated local reports & previews (keep private)
+*.docx
+*.html
+命书输出/
+_preview/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

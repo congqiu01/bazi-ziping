@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Outer gold compass ring (within 14..114 for ~10% margin) -->
+  <circle cx="64" cy="64" r="49" stroke="#C89B3C" stroke-width="3"/>
+  <circle cx="64" cy="64" r="41" stroke="#C89B3C" stroke-width="1.5" stroke-opacity="0.75"/>
+
+  <!-- Four Pillars cardinal ticks (年 / 月 / 日 / 时) -->
+  <rect x="61.5" y="14" width="5" height="9" rx="1.5" fill="#C89B3C"/>
+  <rect x="61.5" y="105" width="5" height="9" rx="1.5" fill="#C89B3C"/>
+  <rect x="14" y="61.5" width="9" height="5" rx="1.5" fill="#C89B3C"/>
+  <rect x="105" y="61.5" width="9" height="5" rx="1.5" fill="#C89B3C"/>
+
+  <!-- Subtle diagonal accents -->
+  <line x1="29" y1="29" x2="34.5" y2="34.5" stroke="#C89B3C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="99" y1="29" x2="93.5" y2="34.5" stroke="#C89B3C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="29" y1="99" x2="34.5" y2="93.5" stroke="#C89B3C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="99" y1="99" x2="93.5" y2="93.5" stroke="#C89B3C" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- High-contrast Taiji emblem (dark slate & crisp off-white) -->
+  <circle cx="64" cy="64" r="34" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+  <path d="M64 30 A34 34 0 0 1 64 98 A17 17 0 0 1 64 64 A17 17 0 0 0 64 30 Z" fill="#1E293B"/>
+  <circle cx="64" cy="47" r="5" fill="#1E293B"/>
+  <circle cx="64" cy="81" r="5" fill="#F8FAFC"/>
+  <circle cx="64" cy="47" r="2" fill="#C89B3C"/>
+  <circle cx="64" cy="81" r="2" fill="#C89B3C"/>
+</svg>

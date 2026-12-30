@@ -1,0 +1,57 @@
+name: "工程 / 历法 / 导出 Bug 报告"
+description: "反馈排盘算法、农历/夏令时、碰撞引擎或 HTML/Word 导出中的问题"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **隐私提醒**：请勿在公开 Issue 中粘贴本人或他人的**真实出生日期、出生地或个人隐私信息**！
+        > 复现问题时，请改用**纯四柱**（例如 `甲申 壬申 乙巳 戊寅`）或**虚构日期**（例如 `1992-05-15 10:30 北京 男`）。
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: "受影响的模块"
+      options:
+        - "bazi_chart.py 原局 / 真太阳时 / 农历"
+        - "bazi_luck.py 大运 / 流年 / 12 流月"
+        - "bazi_synastry.py 合婚 / 合伙"
+        - "export_html.py / export_docx.py 命书导出"
+        - "SKILL.md / 插件安装与构建"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: "运行环境"
+      description: "请填写操作系统、Python 版本以及使用的 Agent 宿主（如有）"
+      placeholder: "例如：Windows 11 / Python 3.12 / Antigravity（或 macOS / Claude Code）"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: "最小复现命令与脱敏输入"
+      description: "请粘贴可复现问题的命令及脱敏后的参数/输入"
+      placeholder: |
+        python3 core/scripts/bazi_chart.py --birth "1992-05-15 10:30" --city 北京 --gender 男
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "期望结果 vs 实际结果"
+      description: "请说明你期望的输出，以及实际遇到的报错或偏差"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: "隐私确认"
+      options:
+        - label: "我已确认以上内容不包含本人或他人的真实生辰与个人隐私信息"
+          required: true

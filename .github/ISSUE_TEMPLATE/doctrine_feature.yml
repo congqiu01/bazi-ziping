@@ -1,0 +1,45 @@
+name: "理法优化 / 功能建议"
+description: "提交子平/穷通/盲派规则完善、新增城市经纬度或新功能提案"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **隐私提醒**：请勿在公开 Issue 中粘贴真实个人生辰或隐私信息；日常排盘交流与轻松探讨请移步 [Discussions 讨论区](https://github.com/congqiu01/bazi-ziping/discussions)。
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "建议类别"
+      options:
+        - "四轨理法与格局规则"
+        - "历法 / 城市经纬度 / 夏令时"
+        - "交互式 HTML / Word 命书排版"
+        - "跨 Agent 适配与其他功能"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "改进建议与典籍/工程依据"
+      description: "请描述希望新增或完善的内容，并附上对应的经典出处（如《子平真诠》《穷通宝鉴》《滴天髓》等）或工程说明"
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: "脱敏测试例或古籍典例（可选）"
+      description: "如有对照示例，请使用古籍典例或虚构干支"
+      placeholder: "例如：薛相公命 甲申 壬申 乙巳 戊寅（或虚构测试干支）"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: "隐私确认"
+      options:
+        - label: "我已确认以上内容不包含本人或他人的真实生辰与个人隐私信息"
+          required: true

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bazi-ziping · 离线交互式命书在线体验</title>
+<style>
+  :root {
+    --bg: #FAF7F0;
+    --card: #FFFDF8;
+    --ink: #1E293B;
+    --text: #334155;
+    --muted: #64748B;
+    --gold: #B88A32;
+    --gold-soft: #FBF4E4;
+    --bronze: #8C6A24;
+    --border: #E5DCCB;
+    --shadow: 0 10px 30px rgba(30,41,59,.07);
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", sans-serif;
+    --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(circle at top, #FFFBF2 0%, var(--bg) 60%, #F1ECE1 100%);
+    color: var(--text); font-family: var(--font-sans); line-height: 1.7; min-height: 100vh;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+  .hero { text-align: center; margin-bottom: 34px; }
+  .logo { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 6px 20px rgba(184,138,50,.22); margin-bottom: 14px; }
+  .badge {
+    display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    color: var(--bronze); background: var(--gold-soft); border: 1px solid #E3CB8E; margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0 0 10px; font-family: var(--font-serif); font-size: clamp(26px, 4vw, 38px);
+    color: var(--ink); letter-spacing: 1px; line-height: 1.25;
+  }
+  .lead { max-width: 680px; margin: 0 auto 14px; font-size: 16px; color: var(--muted); }
+  .fixture-note {
+    display: inline-block; padding: 6px 14px; border-radius: 8px;
+    background: rgba(255,255,255,.78); border: 1px dashed var(--gold);
+    font-size: 13.5px; color: var(--ink);
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 28px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px 26px 24px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(30,41,59,.11); border-color: var(--gold); }
+  .card-life { background: linear-gradient(160deg, #FFFFFF 0%, #F7F9FC 65%, #FEF8EC 100%); border-color: #DDE4EE; }
+  .tag-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .seal {
+    display: inline-block; padding: 2px 8px; font-family: var(--font-serif); font-size: 12px;
+    font-weight: 700; border: 1.5px solid #9B2C24; color: #9B2C24; border-radius: 4px; letter-spacing: 1px;
+  }
+  .pill {
+    font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: var(--ink); color: #F7D794;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 21px; color: var(--ink); }
+  .card p { margin: 0 0 14px; font-size: 14.5px; color: var(--text); }
+  .feat { margin: 0 0 20px; padding-left: 18px; font-size: 14px; color: var(--muted); }
+  .feat li { margin: 4px 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 18px; border-radius: 10px; font-size: 15px; font-weight: 700;
+    text-decoration: none; background: var(--ink); color: #fff;
+  }
+  .btn-pro { background: #7A4F10; }
+  .btn-pro:hover { background: #5E3C0B; }
+  .btn-life:hover { background: #0F172A; }
+  .highlights {
+    background: rgba(255,255,255,.78); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 22px; margin-bottom: 26px; font-size: 14px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 18px;
+  }
+  .hl-item strong { display: block; color: var(--ink); margin-bottom: 2px; font-size: 14.5px; }
+  .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .link-btn {
+    text-decoration: none; font-size: 14px; font-weight: 600; color: var(--bronze);
+    background: var(--gold-soft); border: 1px solid var(--gold);
+    padding: 8px 16px; border-radius: 999px;
+  }
+  .link-btn:hover { background: var(--gold); color: #fff; }
+  footer {
+    text-align: center; font-size: 12.5px; color: var(--muted);
+    padding-top: 18px; border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--bronze); text-decoration: none; }
+  @media (max-width: 720px) {
+    .wrap { padding: 28px 14px 44px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img src="./logo.svg" alt="bazi-ziping" class="logo" />
+    <div><span class="badge">Zero-Dep Python · MIT Open Source · v1.0.0</span></div>
+    <h1>bazi-ziping · 离线交互式命书在线体验</h1>
+    <p class="lead">
+      由纯 Python 标准库天文引擎（Meeus 节气、1900–2100 农历、409 城真太阳时、1986–1991 夏令时、12 流月四层碰撞）驱动的 <strong>Pro / Life 双版</strong>离线单文件交互式 HTML 命书。
+    </p>
+    <div class="fixture-note">
+      演示盘为<strong>完全虚构测试命例</strong>：公历 1992-05-15 10:30 北京 · 男 · <code>壬申 乙巳 辛卯 癸巳</code>（零真实个人数据）
+    </div>
+  </header>
+
+  <section class="grid">
+    <article class="card">
+      <div>
+        <div class="tag-row">
+          <span class="seal">子平评注</span>
+          <span class="pill">Pro Edition</span>
+        </div>
+        <h2>专业评注版（宣纸典籍风）</h2>
+        <p>面向命理研习者与实务者，对标韦千里《千里命稿》评注主线体——内全外精、字字见骨，严分格神/相神与病神/真药双轨。</p>
+        <ul class="feat">
+          <li>暖宣纸底色 + 朱印卷标 + 宋体/无衬线五级层次</li>
+          <li>可点击切换 8 步大运，展开藏干/透清/刑冲穿破</li>
+          <li>含 2029 换运年 &amp; 2030 年 12 流月节气看板</li>
+          <li>一键打印 / 另存矢量 PDF，完全零外链离线运行</li>
+        </ul>
+      </div>
+      <a class="btn btn-pro" href="./demo-pro.html">打开 Pro 版交互命书 →</a>
+    </article>
+
+    <article class="card card-life">
+      <div>
+        <div class="tag-row">
+          <span class="seal" style="border-color:#1E293B;color:#1E293B;">气象手记</span>
+          <span class="pill">Life Edition</span>
+        </div>
+        <h2>大众故事版（现代卡片风）</h2>
+        <p>面向零基础普通用户，用大白话 + 轻量括号锚点解读六大人生切片（附非医疗声明）、平行人生故事与 3–5 年行动节奏。</p>
+        <ul class="feat">
+          <li>柔和现代卡片流 + 语义色故事卡与节奏徽章</li>
+          <li>同源 SVG 五行柱状图与阴阳比例环可视化</li>
+          <li>交互式大运时间轴 + 2029 换运月自动拆分提示</li>
+          <li>桌面端与窄屏移动端自适应排版</li>
+        </ul>
+      </div>
+      <a class="btn btn-life" href="./demo-life.html">打开 Life 版交互命书 →</a>
+    </article>
+  </section>
+
+  <section class="highlights">
+    <div class="hl-item"><strong>卷首 · 卷一 · 卷二</strong>完整三卷式结构与五级字体/字号/色彩层次，顶栏直达锚点。</div>
+    <div class="hl-item"><strong>100% 离线单文件</strong>零外部 CDN、零 Google Fonts、零追踪脚本，双击即可打开。</div>
+    <div class="hl-item"><strong>跨模型硬校验</strong>内置 <code>--strict</code> 标题白名单与零系统元话语防漂移检查。</div>
+    <div class="hl-item"><strong>开箱即用双包</strong>支持 Antigravity 插件与 Claude Code / Cursor 等 <code>SKILL.md</code> 宿主。</div>
+  </section>
+
+  <div class="actions">
+    <a class="link-btn" href="https://github.com/congqiu01/bazi-ziping">GitHub 源码仓库</a>
+    <a class="link-btn" href="https://github.com/congqiu01/bazi-ziping/releases/tag/v1.0.0">下载 v1.0.0 双版插件 ZIP</a>
+    <a class="link-btn" href="https://github.com/congqiu01/bazi-ziping/discussions">前往 Discussions 交流</a>
+  </div>
+
+  <footer>
+    <a href="https://github.com/congqiu01/bazi-ziping/blob/main/LICENSE">MIT License</a> · Copyright (c) 2026 congqiu01 ·
+    本项目定位为传统文化历法研究与自我觉察辅助工具，不构成任何医疗诊断或投资建议。
+  </footer>
+</div>
+</body>
+</html>

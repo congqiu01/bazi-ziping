@@ -13,6 +13,7 @@ build/
 # Generated local reports & previews (keep private)
 *.docx
 *.html
+!docs/*.html
 命书输出/
 _preview/
 

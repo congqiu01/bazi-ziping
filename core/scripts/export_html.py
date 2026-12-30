@@ -319,8 +319,8 @@ def _render_element_bars_svg(wx: dict[str, Any]) -> str:
     surf = wx.get("combined_stem_and_main_qi_counts", {})
     hid = wx.get("all_hidden_stem_counts", {})
     max_v = max([1] + [surf.get(e, 0) for e in order] + [hid.get(e, 0) for e in order])
-    w, h = 400, 195
-    pad_l, pad_r, pad_t, pad_b = 34, 18, 22, 34
+    w, h = 400, 210
+    pad_l, pad_r, pad_t, pad_b = 34, 18, 34, 34
     plot_w, plot_h = w - pad_l - pad_r, h - pad_t - pad_b
     group_w = plot_w / 5.0
     parts = [

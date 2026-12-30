@@ -10,9 +10,30 @@
 
 <p align="center">
   <a href="https://github.com/congqiu01/bazi-ziping/actions/workflows/ci.yml"><img src="https://github.com/congqiu01/bazi-ziping/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://congqiu01.github.io/bazi-ziping/"><img src="https://img.shields.io/badge/demo-GitHub%20Pages-9B2C24.svg" alt="Live Demo"></a>
   <a href="https://github.com/congqiu01/bazi-ziping/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-B88A32.svg" alt="Release v1.0.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1E293B.svg" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-1F7A5C.svg" alt="Python Zero Dependency">
+</p>
+
+---
+
+## 在线体验与界面预览
+
+点击即可在浏览器中直接交互体验（**演示命例为完全虚构测试盘**：公历 `1992-05-15 10:30` 北京 · 男 · `壬申 乙巳 辛卯 癸巳`，零真实个人数据）：
+
+- **[在线演示总览页（GitHub Pages）](https://congqiu01.github.io/bazi-ziping/)**
+- **[Pro 版交互命书 · 宣纸典籍风](https://congqiu01.github.io/bazi-ziping/demo-pro.html)** — 《千里命稿》式高密度评注 + 宋体古铜金卷标
+- **[Life 版交互命书 · 现代卡片风](https://congqiu01.github.io/bazi-ziping/demo-life.html)** — 大白话六大人生切片 + 平行人生故事 + 行动节奏标签
+
+| Pro 版 · 卷首排盘底盘与 SVG 五行阴阳图 | Life 版 · 交互式大运时间轴与 12 流月看板 |
+| :---: | :---: |
+| ![Pro 版卷首排盘与 SVG 图](docs/screenshots/pro-overview.png) | ![交互式大运流年与 12 流月看板](docs/screenshots/luck-interactive.png) |
+
+<p align="center">
+  <img src="docs/screenshots/pro-commentary.png" alt="Pro 版卷一原局评注正文" width="88%" />
+  <br />
+  <sub>Pro 版《卷一 · 原局气象与格局评注》五级字体字号色彩层次（宋体古铜金卷标 / 无衬线深墨节标 / 16.5px 正文）</sub>
 </p>
 
 ---
